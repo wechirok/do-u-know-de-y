@@ -62,3 +62,7 @@ tasks.register('flightChecks', JavaExec) {
     mainClass = 'dev.wechirok.douknowdey.FlightChecks'
 }
 check.dependsOn flightChecks
+
+tasks.named('jar') {
+    from('LICENSE') { into 'META-INF' }
+}
