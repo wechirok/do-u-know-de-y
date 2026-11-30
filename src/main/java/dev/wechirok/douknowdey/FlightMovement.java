@@ -4,6 +4,7 @@ import java.util.function.BooleanSupplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -38,7 +39,8 @@ public final class FlightMovement {
 
     public static boolean skipPositionLoad(Object entity, Level level) {
         ServerPlayer player = MOVING.get();
-        if (player != null && masksTerrainFor(entity, level)) return true;
+        if (player != null && level == player.serverLevel()
+            && (entity == player || entity instanceof Entity projectile && FlightRocket.pilot(projectile) == player)) return true;
         return entity instanceof ServerPlayer carried && level == carried.serverLevel()
             && carried.serverLevel().getServer().isSameThread() && PlayerFlight.skipCarriedMovementLoad(carried);
     }

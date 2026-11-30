@@ -4,6 +4,11 @@
   "package": "dev.wechirok.douknowdey.mixin",
   "plugin": "dev.wechirok.douknowdey.mixin.FlightMixins",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["ChunkMapMixin", "BlockCollisionsMixin", "PlayerChunkSenderMixin", "PlayerMovementMixin", "ServerPlayerMixin", "EntityMixin", "LevelMixin", "LithiumCollisionMixin", "SableTicketManagerMixin", "RapierShipBakeryMixin", "RapierShipPipelineMixin"],
+  "mixins": [
+    "ChunkMapMixin", "BlockCollisionsMixin", "PlayerChunkSenderMixin", "PlayerMovementMixin",
+    "ServerPlayerMixin", "EntityMixin", "LevelMixin", "LithiumCollisionMixin", "SableTicketManagerMixin",
+    "RapierShipBakeryMixin", "RapierShipPipelineMixin", "FireworkRocketMixin", "ServerEntityTickMixin",
+    "TrackedEntityMixin"
+  ],
   "injectors": {"defaultRequire": 1}
 }
