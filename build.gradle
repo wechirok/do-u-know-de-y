@@ -1,0 +1,64 @@
+plugins {
+    id 'java'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+group = 'dev.wechirok'
+version = '1.0.1'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    maven {
+        url = 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
+}
+
+configurations {
+    sableArchive
+}
+
+dependencies {
+    if (providers.gradleProperty('sableJar').isPresent()) {
+        sableArchive files(providers.gradleProperty('sableJar').get())
+    } else {
+        sableArchive 'maven.modrinth:sable:U678xqle'
+    }
+    compileOnly files(configurations.sableArchive)
+}
+
+def nestedSable = tasks.register('extractSableApi', Sync) {
+    from({ configurations.sableArchive.collect { zipTree(it) } }) {
+        include 'META-INF/jarjar/*sable_rapier*.jar', 'META-INF/jarjar/sable-companion*.jar'
+        eachFile { path = name }
+        includeEmptyDirs = false
+    }
+    into layout.buildDirectory.dir('sable-api')
+}
+
+dependencies {
+    compileOnly fileTree(layout.buildDirectory.dir('sable-api')) { include '*.jar' }.builtBy(nestedSable)
+}
+
+neoForge {
+    version = '21.1.249'
+    addModdingDependenciesTo sourceSets.test
+    mods {
+        douknowdey { sourceSet sourceSets.main }
+    }
+    runs {
+        server {
+            server()
+            gameDirectory = file(providers.gradleProperty('flightRunDir').getOrElse('run'))
+            programArgument '--nogui'
+        }
+    }
+}
+
+tasks.register('flightChecks', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'dev.wechirok.douknowdey.FlightChecks'
+}
+check.dependsOn flightChecks

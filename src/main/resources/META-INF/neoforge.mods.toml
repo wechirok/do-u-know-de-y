@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="douknowdey"
+version="1.0.1"
+displayName="Do U Know De Y"
+authors="wechirok"
+displayTest="IGNORE_ALL_VERSION"
+description="Controls terrain loading during high altitude flight."
+
+[[mixins]]
+config="douknowdey.mixins.json"
+
+[[dependencies.douknowdey]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.249,21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.douknowdey]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"

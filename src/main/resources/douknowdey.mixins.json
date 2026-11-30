@@ -1,0 +1,9 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.wechirok.douknowdey.mixin",
+  "plugin": "dev.wechirok.douknowdey.mixin.FlightMixins",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["ChunkMapMixin", "BlockCollisionsMixin", "PlayerChunkSenderMixin", "PlayerMovementMixin", "ServerPlayerMixin", "EntityMixin", "LevelMixin", "LithiumCollisionMixin", "SableTicketManagerMixin", "RapierShipBakeryMixin", "RapierShipPipelineMixin"],
+  "injectors": {"defaultRequire": 1}
+}
