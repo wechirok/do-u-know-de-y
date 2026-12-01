@@ -6,8 +6,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "ChunkMapMixin", "BlockCollisionsMixin", "PlayerChunkSenderMixin", "PlayerMovementMixin",
-    "ServerPlayerMixin", "EntityMixin", "LevelMixin", "LithiumCollisionMixin", "SableTicketManagerMixin",
-    "RapierShipBakeryMixin", "RapierShipPipelineMixin", "FireworkRocketMixin", "ServerEntityTickMixin",
+    "EntityMixin", "LevelMixin", "LithiumCollisionMixin", "SableTicketManagerMixin",
+    "RapierShipBakeryMixin", "RapierShipPipelineMixin", "ServerEntityTickMixin",
     "TrackedEntityMixin"
   ],
   "injectors": {"defaultRequire": 1}

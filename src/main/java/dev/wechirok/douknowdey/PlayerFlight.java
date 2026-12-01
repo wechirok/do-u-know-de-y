@@ -9,14 +9,17 @@ import net.minecraft.network.protocol.game.ClientboundForgetLevelChunkPacket;
 import net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.level.ChunkWatchEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 @EventBusSubscriber(modid = "douknowdey")
@@ -71,6 +74,14 @@ public final class PlayerFlight {
         return flight != null && flight.phase != FlightRules.Phase.NORMAL;
     }
 
+    public static boolean seesSimulation(ServerPlayer player, Entity entity, int x, int z) {
+        PlayerFlight flight = current(player);
+        long chunk = ChunkPos.asLong(x, z);
+        return flight != null && flight.placeholders.contains(chunk)
+            && AstralSimulation.canTick(flight.level, entity)
+            && flight.level.getChunkSource().getChunkNow(x, z) == null;
+    }
+
     public static boolean hides(ServerPlayer player, int x, int z) {
         PlayerFlight flight = current(player);
         return flight != null && flight.phase != FlightRules.Phase.NORMAL
@@ -95,9 +106,12 @@ public final class PlayerFlight {
         return true;
     }
 
-    public static void forget(ServerPlayer player, ChunkPos pos) {
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public static void forget(ChunkWatchEvent.UnWatch event) {
+        ServerPlayer player = event.getPlayer();
         PlayerFlight flight = current(player);
-        if (flight == null) return;
+        if (flight == null || flight.level != event.getLevel()) return;
+        ChunkPos pos = event.getPos();
         long key = pos.toLong();
         flight.revealed.remove(key);
         flight.withheld.remove(key);

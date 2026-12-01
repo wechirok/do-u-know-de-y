@@ -21,6 +21,12 @@ abstract class PlayerMovementMixin {
     }
 
     @WrapOperation(method = "tick", at = @At(value = "INVOKE",
+        target = "Lnet/minecraft/server/level/ServerPlayer;doTick()V"))
+    private void tickInFlight(ServerPlayer player, Operation<Void> original) {
+        FlightMovement.run(player, () -> original.call(player));
+    }
+
+    @WrapOperation(method = "tick", at = @At(value = "INVOKE",
         target = "Lnet/minecraft/server/level/ServerPlayer;absMoveTo(DDDFF)V"))
     private void restoreTickPosition(ServerPlayer player, double x, double y, double z, float yaw, float pitch,
                                       Operation<Void> original) {

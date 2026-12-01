@@ -53,6 +53,16 @@ public final class ShipFlight {
         return container != null && container.inBounds(x, z);
     }
 
+    static void addSimulationArea(ServerLevel level, AstralSimulation.Area area) {
+        var container = SubLevelContainer.getContainer(level);
+        if (container == null) return;
+        for (ServerSubLevel ship : container.getAllSubLevels()) {
+            if (!skipsSableTickets(ship) || ship.isRemoved()) continue;
+            var center = ship.logicalPose().position();
+            area.add(level, center.x(), center.y(), center.z());
+        }
+    }
+
     FlightRules.Phase phase() {
         return phase;
     }
