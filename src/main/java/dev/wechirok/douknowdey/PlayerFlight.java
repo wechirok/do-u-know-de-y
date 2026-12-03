@@ -11,6 +11,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
@@ -125,12 +126,13 @@ public final class PlayerFlight {
         ChunkPos pos = chunk.getPos();
         AABB body = player.getBoundingBox();
         if (phase == FlightRules.Phase.RETURNING) {
-            return !FlightRules.overlapsColumn(FlightRules.returnVolume(body), pos)
+            return player.isSpectator() || !FlightRules.overlapsColumn(FlightRules.returnVolume(body), pos)
                 || ReturnTerrain.clear(level, body, false);
         }
         if (!FlightConfig.SHOW.get() || FlightConfig.COLLISION.get().equals("phase")) return false;
         if (player.chunkPosition().getChessboardDistance(pos) >
             FlightConfig.radius(level.getServer().getPlayerList().getViewDistance())) return false;
+        if (player.isSpectator()) return true;
         AABB terrain = FlightRules.columnBounds(level, chunk);
         if (terrain == null) return true;
         return FlightRules.safeToReveal(body, speed, terrain, FlightConfig.MANEUVER.get(), FlightConfig.CLEARANCE.get());
@@ -141,16 +143,20 @@ public final class PlayerFlight {
     }
 
     @SubscribeEvent
-    public static void update(PlayerTickEvent.Post event) {
-        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+    public static void playerTick(PlayerTickEvent.Post event) {
+        if (event.getEntity() instanceof ServerPlayer player && !player.isSpectator()) update(player);
+    }
+
+    public static void update(ServerPlayer player) {
         PlayerFlight flight = current(player);
         ServerLevel level = player.serverLevel();
         var dimension = level.dimension().location();
         boolean sable = ModList.get().isLoaded("sable");
-        boolean onShip = sable && ShipFlight.isOnShip(player);
-        ShipFlight ship = onShip && player.isAlive() && !player.isSpectator() ? ShipFlight.of(player) : null;
+        boolean spectator = player.isSpectator();
+        boolean onShip = sable && !spectator && ShipFlight.isOnShip(player);
+        ShipFlight ship = onShip && player.isAlive() ? ShipFlight.of(player) : null;
         boolean eligible = FlightConfig.ENABLED.get() && FlightConfig.PLAYERS.get()
-            && FlightConfig.DIMENSIONS.get().contains(dimension.toString()) && !player.isSpectator()
+            && FlightConfig.DIMENSIONS.get().contains(dimension.toString())
             && !player.isPassenger() && !onShip && player.isAlive();
         var heights = FlightConfig.heights(dimension);
         if (flight == null) {
@@ -165,8 +171,13 @@ public final class PlayerFlight {
         boolean clear = false;
         if (ship == null && leaving && previousPhase != FlightRules.Phase.NORMAL) {
             AABB body = player.getBoundingBox();
-            ReturnTerrain.request(level, body, false);
-            clear = ReturnTerrain.clear(level, body, false);
+            if (spectator) {
+                clear = !level.getGameRules().getBoolean(GameRules.RULE_SPECTATORSGENERATECHUNKS)
+                    || ReturnTerrain.loaded(level, body, false);
+            } else {
+                ReturnTerrain.request(level, body, false);
+                clear = ReturnTerrain.clear(level, body, false);
+            }
         }
         flight.phase = ship == null ? FlightRules.phase(previousPhase, eligible, player.getY(), heights, clear) : ship.phase();
         flight.speed = player.position().subtract(flight.previous);

@@ -26,6 +26,11 @@ final class ReturnTerrain {
     }
 
     static boolean clear(ServerLevel level, AABB body, boolean physics) {
+        return loaded(level, body, physics) && FlightMovement.withRealTerrain(
+            () -> !level.getBlockCollisions(null, FlightRules.returnVolume(body)).iterator().hasNext());
+    }
+
+    static boolean loaded(ServerLevel level, AABB body, boolean physics) {
         AABB interior = FlightRules.returnVolume(body);
         for (int x = section(interior.minX); x <= section(interior.maxX); x++) {
             for (int z = section(interior.minZ); z <= section(interior.maxZ); z++) {
@@ -34,7 +39,7 @@ final class ReturnTerrain {
                     || !level.areEntitiesLoaded(chunk.getPos().toLong()))) return false;
             }
         }
-        return FlightMovement.withRealTerrain(() -> !level.getBlockCollisions(null, interior).iterator().hasNext());
+        return true;
     }
 
     private static int section(double value) {

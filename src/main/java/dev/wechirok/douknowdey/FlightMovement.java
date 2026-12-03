@@ -12,11 +12,23 @@ import net.minecraft.world.level.material.FluidState;
 
 public final class FlightMovement {
     private static final ThreadLocal<ServerPlayer> MOVING = new ThreadLocal<>();
+    private static final float SPECTATOR_DISTANCE_SQUARED = 32 * 32;
 
     private FlightMovement() {}
 
+    public static float spectatorMovementLimit(ServerPlayer player, float vanilla) {
+        return isFreeSpectator(player) ? Math.max(vanilla, SPECTATOR_DISTANCE_SQUARED) : vanilla;
+    }
+
+    private static boolean isFreeSpectator(ServerPlayer player) {
+        return player.isSpectator() && player.getCamera() == player
+            && FlightConfig.ENABLED.get() && FlightConfig.PLAYERS.get()
+            && FlightConfig.DIMENSIONS.get().contains(player.serverLevel().dimension().location().toString());
+    }
+
     public static void run(ServerPlayer player, Runnable movement) {
-        if (!player.serverLevel().getServer().isSameThread() || !PlayerFlight.isActive(player)) {
+        if (!player.serverLevel().getServer().isSameThread()
+            || !PlayerFlight.isActive(player) && !isFreeSpectator(player)) {
             movement.run();
             return;
         }
@@ -37,8 +49,7 @@ public final class FlightMovement {
     }
 
     public static boolean skipPositionLoad(Object entity, Level level) {
-        ServerPlayer player = MOVING.get();
-        if (player != null && masksTerrainFor(entity, level)) return true;
+        if (masksTerrainFor(entity, level)) return true;
         return entity instanceof ServerPlayer carried && level == carried.serverLevel()
             && carried.serverLevel().getServer().isSameThread() && PlayerFlight.skipCarriedMovementLoad(carried);
     }
