@@ -35,8 +35,22 @@ Players on the ground still see, load, and generate real terrain normally. Playe
 | Astral | Starts at `Y=250` by default. The player or object no longer causes surrounding terrain to load or generate. |
 | Returning | Below `Y=250`, terrain loading resumes. Terrain that would overlap the player or object stays hidden and non-solid until there's enough clearance. Then Normal resumes. |
 
-> [!NOTE]
-> The default settings apply only in the Overworld. Change the thresholds and terrain behavior in `config/douknowdey-server.toml`.
+The default settings apply only in the Overworld. Change the thresholds and terrain behavior in `config/douknowdey-server.toml`.
+
+> [!CAUTION]
+> **A little quirk with map mods**
+>
+> For example, Xaero's World Map can mistake them for real terrain and overwrite parts of your map you've already explored.
+>
+> To prevent this, the server deliberately leaves gaps between the chunks it sends you, since Xaero only maps a chunk when all eight of its neighbours are loaded. This comes with a few trade-offs:
+>
+> - Other players and Sable objects more than about a chunk away in hidden terrain may not be visible.
+> - You may experience brief hitches when flying very fast or turning sharply.
+> - Some nearby terrain may appear a little later when you come back down.
+>
+> **Installing the mod on your client avoids these trade-offs.** The mod instead tells Xaero to stop updating previously explored terrain until you're back in Normal. New areas still follow Xaero's own settings.
+>
+> Other map mods may still be affected. I'm looking into a more robust, general solution that doesn't rely on mod-specific fixes.
 
 ## License
 
