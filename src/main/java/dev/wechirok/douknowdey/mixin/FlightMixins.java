@@ -20,6 +20,7 @@ public final class FlightMixins implements IMixinConfigPlugin {
         var mods = LoadingModList.get();
         if (mods == null) return true;
         if (target.startsWith("dev.ryanhcode.sable.")) return mods.getModFileById("sable") != null;
+        if (target.startsWith("xaero.map.")) return mods.getModFileById("xaeroworldmap") != null;
         if (target.startsWith("net.caffeinemc.mods.lithium.")) return mods.getModFileById("lithium") != null;
         return true;
     }

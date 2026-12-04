@@ -10,5 +10,6 @@
     "RapierShipBakeryMixin", "RapierShipPipelineMixin", "ServerEntityTickMixin",
     "TrackedEntityMixin"
   ],
+  "client": ["XaeroMapWriterMixin"],
   "injectors": {"defaultRequire": 1}
 }

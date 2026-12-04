@@ -38,6 +38,27 @@ Players on the ground still see, load, and generate real terrain normally. Playe
 > [!NOTE]
 > The default settings apply only in the Overworld. Change the thresholds and terrain behavior in `config/douknowdey-server.toml`.
 
+## Installation
+
+Install the mod on the server. Players don't need it to join. Installing it on the client is optional, and only matters if you use Xaero's World Map (see below).
+
+## Xaero's World Map
+
+The temporary empty chunks sent during Astral could make Xaero's World Map overwrite terrain you'd already explored with blank tiles. The mod prevents this in two ways, depending on whether a player also has it installed on their client.
+
+| Client | What happens |
+| --- | --- |
+| Without the mod | The server makes sure every empty chunk has at least one neighbouring chunk the client hasn't loaded. Xaero only draws a chunk when all eight of its neighbours are loaded, so it skips the empty ones. |
+| With the mod | The server tells the client when it's in Astral. While it is, Xaero won't redraw tiles you've already explored. New, never-mapped chunks still follow Xaero's own settings. |
+
+Without the mod on the client, the server keeps fewer chunks loaded around you in Astral. That has a few side effects:
+
+- Other players and Sable objects more than about a chunk away in hidden terrain aren't shown.
+- If you fly very fast or turn sharply, you might hitch for a moment when you enter a chunk that wasn't loaded yet.
+- When you come back down, a chunk next to you can appear a moment later than the rest.
+
+Install the mod on your client to avoid these. Other map mods aren't covered.
+
 ## License
 
 Licensed under the [GNU General Public License v3.0 only](./LICENSE).
