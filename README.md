@@ -55,6 +55,29 @@ The default settings apply only in the Overworld. Change the thresholds and terr
 >
 > Other map mods aren't covered by this fix.
 
+## Building from Source
+
+Requires JDK 21.
+
+```bash
+git clone https://github.com/wechirok/do-u-know-de-y.git
+cd do-u-know-de-y
+```
+
+**Windows:**
+
+```powershell
+.\gradlew.bat build
+```
+
+**Linux / macOS:**
+
+```bash
+./gradlew build
+```
+
+The compiled JAR will be available in `build/libs/`.
+
 ## License
 
 Licensed under the [GNU General Public License v3.0 only](./LICENSE).
