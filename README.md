@@ -40,17 +40,20 @@ The default settings apply only in the Overworld. Change the thresholds and terr
 > [!CAUTION]
 > **A little quirk with map mods**
 >
-> For example, Xaero's World Map can mistake them for real terrain and overwrite parts of your map you've already explored.
+> The temporary empty chunks sent during Astral could make Xaero's World Map overwrite terrain you'd already explored with blank tiles. The mod prevents this in two ways, depending on whether a player also has it installed on their client.
 >
-> To prevent this, the server deliberately leaves gaps between the chunks it sends you, since Xaero only maps a chunk when all eight of its neighbours are loaded. This comes with a few trade-offs:
+> | Client | What happens |
+> | --- | --- |
+> | Without the mod | The server leaves at least one neighbour of each temporary empty chunk unloaded, so Xaero skips that chunk instead of drawing it over your map. In hidden terrain, players and Sable objects farther than about one chunk away may not be visible. |
+> | With the mod | The server tells your client when you're in Astral, so Xaero stops redrawing previously mapped terrain until you're back in Normal. Unmapped areas still follow Xaero's own settings. |
 >
-> - Other players and Sable objects more than about a chunk away in hidden terrain may not be visible.
-> - You may experience brief hitches when flying very fast or turning sharply.
-> - Some nearby terrain may appear a little later when you come back down.
+> Without the mod on the client, the server keeps fewer chunks loaded around you in Astral. That has a few side effects:
 >
-> **Installing the mod on your client avoids these trade-offs.** The mod instead tells Xaero to stop updating previously explored terrain until you're back in Normal. New areas still follow Xaero's own settings.
+> - Other players and Sable objects more than about a chunk away in hidden terrain aren't shown.
+> - If you fly very fast or turn sharply, you might hitch for a moment when you enter a chunk that wasn't loaded yet.
+> - When you come back down, a chunk next to you can appear a moment later than the rest.
 >
-> Other map mods may still be affected. I'm looking into a more robust, general solution that doesn't rely on mod-specific fixes.
+> Other map mods aren't covered by this fix.
 
 ## License
 
