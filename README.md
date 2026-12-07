@@ -5,11 +5,16 @@
 <h1 align="center">Do U Know De Y</h1>
 
 <p align="center">
-  <a href="https://neoforged.net/"><img src="https://cdn.jsdelivr.net/gh/intergrav/devins-badges@0a3449fd26bf1375d2c5c26f096c8f30aa358766/assets/compact/supported/neoforge_vector.svg" height="40" alt="Available for NeoForge" /></a>
+  <a href="https://neoforged.net/"><img src="https://cdn.jsdelivr.net/gh/intergrav/devins-badges@0a3449fd26bf1375d2c5c26f096c8f30aa358766/assets/cozy/supported/neoforge_vector.svg" height="44" alt="Available for NeoForge" /></a>
 </p>
 
 <p align="center">
-  <a href="https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21-1">Minecraft 1.21.1</a> &middot; <a href="https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.249/neoforge-21.1.249-changelog.txt">NeoForge 21.1.249</a>
+  <a href="https://www.minecraft.net/en-us/article/minecraft-java-edition-1-21-1"><img src="https://img.shields.io/badge/Minecraft-1.21.1-62B47A?style=flat-square" alt="Minecraft"></a>
+  <a href="https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.249/neoforge-21.1.249-changelog.txt"><img src="https://img.shields.io/badge/NeoForge-21.1.249-F16436?style=flat-square" alt="NeoForge"></a>
+</p>
+
+<p align="center">
+  <a href="https://ko-fi.com/wechirok"><img src="https://cdn.jsdelivr.net/gh/intergrav/devins-badges@0a3449fd26bf1375d2c5c26f096c8f30aa358766/assets/cozy/donate/kofi-singular_vector.svg" height="44" alt="Support me on Ko-fi" /></a>
 </p>
 
 <p align="center">
