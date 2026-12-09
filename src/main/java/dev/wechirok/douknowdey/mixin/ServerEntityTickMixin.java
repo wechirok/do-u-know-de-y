@@ -5,6 +5,8 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import dev.wechirok.douknowdey.AstralSimulation;
+import dev.wechirok.douknowdey.PlayerFlight;
+import net.minecraft.server.level.ServerPlayer;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import it.unimi.dsi.fastutil.longs.LongSet;
 import it.unimi.dsi.fastutil.longs.LongSets;
@@ -86,5 +88,12 @@ abstract class ServerEntityTickMixin implements AstralSimulation.Host {
     @WrapMethod(method = "tickNonPassenger")
     private void tickWithoutGenerating(Entity entity, Operation<Void> original) {
         AstralSimulation.run((ServerLevel)(Object)this, entity, () -> original.call(entity));
+    }
+
+    @WrapMethod(method = "tickPassenger")
+    private void tickCrew(Entity vehicle, Entity passenger, Operation<Void> tick) {
+        if (passenger instanceof ServerPlayer player && PlayerFlight.skipTickets(player))
+            AstralSimulation.withoutGeneration(player.serverLevel(), () -> tick.call(vehicle, passenger));
+        else tick.call(vehicle, passenger);
     }
 }
