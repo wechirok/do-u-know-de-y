@@ -6,7 +6,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "ChunkMapMixin", "BlockCollisionsMixin", "PlayerChunkSenderMixin", "PlayerMovementMixin",
-    "EntityMixin", "LevelMixin", "LithiumCollisionMixin", "SableTicketManagerMixin",
+    "EntityMixin", "LevelMixin", "LithiumCollisionMixin", "SableTicketManagerMixin", "SableHoldingChunkMixin",
     "RapierShipBakeryMixin", "RapierShipPipelineMixin", "ServerEntityTickMixin",
     "TrackedEntityMixin"
   ],

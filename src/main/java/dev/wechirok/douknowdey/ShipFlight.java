@@ -8,6 +8,7 @@ import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
 import dev.ryanhcode.sable.sublevel.system.ticket.PhysicsChunkTicketManager;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -73,6 +74,20 @@ public final class ShipFlight {
 
     public static boolean removedForExternalTickets(ServerSubLevel ship) {
         return ship.isRemoved() || skipsSableTickets(ship);
+    }
+
+    public static boolean hasAstralCrew(Collection<ServerSubLevel> group) {
+        if (FLIGHTS.isEmpty()) return false;
+        for (ServerSubLevel part : group) {
+            if (!skipsSableTickets(part)) continue;
+            for (ServerPlayer player : part.getLevel().players()) {
+                if (!player.isAlive() || player.isSpectator() && !player.isPassenger()) continue;
+                var aboard = shipOf(player);
+                if (aboard != null && group.contains(aboard)) return true;
+            }
+            break;
+        }
+        return false;
     }
 
     boolean approved(LevelChunk chunk) {
