@@ -8,7 +8,7 @@
     "ChunkMapMixin", "BlockCollisionsMixin", "PlayerChunkSenderMixin", "PlayerMovementMixin",
     "EntityMixin", "LevelMixin", "LithiumCollisionMixin", "SableTicketManagerMixin", "SableHoldingChunkMixin",
     "RapierShipBakeryMixin", "RapierShipPipelineMixin", "ServerEntityTickMixin",
-    "TrackedEntityMixin"
+    "TrackedEntityMixin", "ShipBlockTickMixin", "ShipPhysicsTickMixin"
   ],
   "client": ["XaeroMapWriterMixin"],
   "injectors": {"defaultRequire": 1}

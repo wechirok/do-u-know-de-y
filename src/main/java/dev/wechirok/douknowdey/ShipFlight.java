@@ -6,6 +6,7 @@ import dev.ryanhcode.sable.api.physics.PhysicsPipeline;
 import dev.ryanhcode.sable.api.sublevel.ServerSubLevelContainer;
 import dev.ryanhcode.sable.api.sublevel.SubLevelContainer;
 import dev.ryanhcode.sable.sublevel.ServerSubLevel;
+import dev.ryanhcode.sable.sublevel.storage.holding.SubLevelHoldingChunkMap;
 import dev.ryanhcode.sable.sublevel.system.ticket.PhysicsChunkTicketManager;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import java.util.Collection;
@@ -72,8 +73,27 @@ public final class ShipFlight {
         return of(ship) != null;
     }
 
+    public static boolean astral(ServerSubLevel ship) {
+        ShipFlight flight = of(ship);
+        return flight != null && flight.phase == FlightRules.Phase.ASTRAL;
+    }
+
+    public static boolean astralPlot(ServerLevel level, BlockPos pos) {
+        if (FLIGHTS.isEmpty()) return false;
+        var container = SubLevelContainer.getContainer(level);
+        int x = SectionPos.blockToSectionCoord(pos.getX()), z = SectionPos.blockToSectionCoord(pos.getZ());
+        if (container == null || !container.inBounds(x, z)) return false;
+        var plot = container.getPlot(x, z);
+        return plot != null && plot.getSubLevel() instanceof ServerSubLevel ship && astral(ship);
+    }
+
     public static boolean removedForExternalTickets(ServerSubLevel ship) {
         return ship.isRemoved() || skipsSableTickets(ship);
+    }
+
+    public static boolean unloadForExternalTickets(SubLevelHoldingChunkMap storage, ServerSubLevel ship, ChunkPos chunk) {
+        storage.moveToUnloaded(ship, chunk);
+        return ship.isRemoved();
     }
 
     public static boolean hasAstralCrew(Collection<ServerSubLevel> group) {

@@ -35,7 +35,8 @@ public final class FlightMovement {
         ServerPlayer previous = MOVING.get();
         MOVING.set(player);
         try {
-            movement.run();
+            if (PlayerFlight.skipTickets(player)) AstralSimulation.withoutGeneration(player.serverLevel(), movement);
+            else movement.run();
         } finally {
             if (previous == null) MOVING.remove();
             else MOVING.set(previous);

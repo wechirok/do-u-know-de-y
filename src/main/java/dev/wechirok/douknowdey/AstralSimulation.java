@@ -77,7 +77,15 @@ public final class AstralSimulation {
             action.run();
             return;
         }
+        withoutGeneration(level, action);
+    }
+
+    public static void withoutGeneration(ServerLevel level, Runnable action) {
         ServerLevel previous = SIMULATING.get();
+        if (previous == level) {
+            action.run();
+            return;
+        }
         SIMULATING.set(level);
         try {
             action.run();
@@ -90,7 +98,7 @@ public final class AstralSimulation {
     public static ChunkAccess read(Level level, int x, int z, ChunkStatus status, boolean required) {
         if (SIMULATING.get() != level || !(level instanceof ServerLevel serverLevel)) return null;
         if (ModList.get().isLoaded("sable") && ShipFlight.plotChunk(serverLevel, x, z)) return null;
-        ChunkAccess real = serverLevel.getChunkSource().getChunk(x, z, status, false);
+        ChunkAccess real = serverLevel.getChunkSource().getChunkNow(x, z);
         if (real != null || !required) return real;
         return ((Host) serverLevel).douknowdey$emptyChunk(x, z);
     }
