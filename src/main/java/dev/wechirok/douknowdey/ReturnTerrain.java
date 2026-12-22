@@ -45,13 +45,9 @@ final class ReturnTerrain {
         return true;
     }
 
-    /**
-     * Whether the 5x5x5 cube under the feet holds no world blocks. Reads the world's own chunks, so blocks of
-     * Sable structures never count. False while a chunk is still loading, since its blocks aren't known yet.
-     */
     static boolean openBelow(ServerLevel level, Vec3 feet) {
         int top = Mth.ceil(feet.y) - 1;
-        int bottom = top - 4;
+        int bottom = Mth.floor(feet.y) - 5;
         if (bottom >= level.getMaxBuildHeight() || top < level.getMinBuildHeight()) return true;
         int centerX = Mth.floor(feet.x), centerZ = Mth.floor(feet.z);
         var pos = new BlockPos.MutableBlockPos();
