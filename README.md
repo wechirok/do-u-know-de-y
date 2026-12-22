@@ -35,7 +35,7 @@
 
 ## How It Works
 
-At the configured height, players and Sable physics objects enter Astral automatically. Nearby chunks stay active for simulation without requesting terrain generation. Movement and controls still work, and nearby entities and onboard machinery keep ticking.
+At the configured height, players and Sable physics objects enter Astral automatically. A player who isn't on a Sable object enters only if there are no world blocks in the 5×5×5 area directly below them, so standing on a tall mountain or building keeps terrain loading normally. Blocks that belong to Sable objects don't count. Nearby chunks stay active for simulation without requesting terrain generation. Movement and controls still work, and nearby entities and onboard machinery keep ticking.
 
 Players on the ground still see, load, and generate real terrain normally. Players in Astral can see terrain that's already loaded, including chunks loaded by players below, once it's safe to show it. Where real terrain is unavailable or unsafe to show, the server sends temporary empty chunks instead. These chunks aren't saved to the world.
 
@@ -45,7 +45,7 @@ Players on the ground still see, load, and generate real terrain normally. Playe
 | State | What happens |
 | --- | --- |
 | Normal | Terrain loads and generates as usual. |
-| Astral | Starts at `Y=250` by default. The player or object no longer causes surrounding terrain to load or generate. |
+| Astral | Starts at `Y=250` by default, once a player has no world blocks within five blocks below. The player or object no longer causes surrounding terrain to load or generate. |
 | Returning | Below `Y=250`, terrain loading resumes. Terrain that would overlap the player or object stays hidden and non-solid until there's enough clearance. Then Normal resumes. |
 
 The default settings apply only in the Overworld. Change the thresholds and terrain behavior in `config/douknowdey-server.toml`.

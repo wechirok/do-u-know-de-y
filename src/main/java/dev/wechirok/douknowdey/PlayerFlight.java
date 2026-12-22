@@ -162,9 +162,12 @@ public final class PlayerFlight {
             && FlightConfig.DIMENSIONS.get().contains(dimension.toString())
             && !player.isPassenger() && !onShip && player.isAlive();
         var heights = FlightConfig.heights(dimension);
+        boolean open = eligible && player.getY() >= heights.entry()
+            && (flight != null && flight.phase == FlightRules.Phase.ASTRAL
+                || ReturnTerrain.openBelow(level, player.position()));
         if (flight == null) {
             ACTIVE.remove(player);
-            if (ship == null && (!eligible || player.getY() < heights.entry())) {
+            if (ship == null && !open) {
                 AstralMap.sync(player);
                 return;
             }
@@ -173,7 +176,8 @@ public final class PlayerFlight {
         }
         var previousPhase = flight.phase;
         flight.ship = ship;
-        boolean leaving = !eligible || player.getY() < heights.exit();
+        boolean leaving = !eligible || player.getY() < heights.exit()
+            || previousPhase == FlightRules.Phase.RETURNING && !open;
         boolean clear = false;
         if (ship == null && leaving && previousPhase != FlightRules.Phase.NORMAL) {
             AABB body = player.getBoundingBox();
@@ -185,7 +189,7 @@ public final class PlayerFlight {
                 clear = ReturnTerrain.clear(level, body, false);
             }
         }
-        flight.phase = ship == null ? FlightRules.phase(previousPhase, eligible, player.getY(), heights, clear) : ship.phase();
+        flight.phase = ship == null ? FlightRules.phase(previousPhase, eligible, player.getY(), heights, open, clear) : ship.phase();
         flight.speed = player.position().subtract(flight.previous);
         flight.previous = player.position();
         if (flight.phase != FlightRules.Phase.NORMAL) AstralMap.sync(player);
