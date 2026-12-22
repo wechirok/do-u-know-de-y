@@ -33,6 +33,11 @@ public final class FlightChecks {
         check("default entry at 250", FlightRules.phase(NORMAL,true,250,defaults,false)==ASTRAL);
         check("no default entry below 250", FlightRules.phase(NORMAL,true,249.99,defaults,false)==NORMAL);
         check("default descent starts below 250", FlightRules.phase(ASTRAL,true,249.99,defaults,false)==RETURNING);
+        check("blocks below prevent entry", FlightRules.phase(NORMAL,true,250,defaults,false,false)==NORMAL);
+        check("no blocks below permits entry", FlightRules.phase(NORMAL,true,250,defaults,true,false)==ASTRAL);
+        check("blocks below don't end astral", FlightRules.phase(ASTRAL,true,250,defaults,false,false)==ASTRAL);
+        check("blocks below keep returning", FlightRules.phase(RETURNING,true,250,defaults,false,false)==RETURNING);
+        check("return finishes above blocks", FlightRules.phase(RETURNING,true,250,defaults,false,true)==NORMAL);
         var landing = new AABB(1,248,1,3,250,3);
         check("ground contact permits return", !FlightRules.returnVolume(landing).intersects(new AABB(0,247,0,16,248,16)));
         check("actual overlap still blocks return", FlightRules.returnVolume(landing).intersects(new AABB(0,248,0,16,249,16)));

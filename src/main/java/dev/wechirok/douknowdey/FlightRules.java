@@ -18,7 +18,12 @@ final class FlightRules {
     }
 
     static Phase phase(Phase previous, boolean eligible, double y, Heights limits, boolean clear) {
-        if (eligible && (y >= limits.entry() || previous == Phase.ASTRAL && y >= limits.exit())) {
+        return phase(previous, eligible, y, limits, true, clear);
+    }
+
+    /** {@code open} only gates entering Astral; a flight already in Astral stays there down to the exit height. */
+    static Phase phase(Phase previous, boolean eligible, double y, Heights limits, boolean open, boolean clear) {
+        if (eligible && (open && y >= limits.entry() || previous == Phase.ASTRAL && y >= limits.exit())) {
             return Phase.ASTRAL;
         }
         return previous == Phase.NORMAL || clear ? Phase.NORMAL : Phase.RETURNING;
